@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/styles/main.css">
+    <title>Book Notes</title>
+</head>
+
+<body>
+    <div class="header">
+        <h1>ASHAB TARIQ</h1>
+        <h4>BOOKS I'VE READ</h4>
+        <h4>Tiny summary but detailed notes for each. Use the ISBN number to find it from your local library or
+            anywhere else. This page will constantly update as I read more, so bookmark it if you want to check back
+            in a few months.</h4>
+        
+            
+            <button class="btn" name="newBook"><a href="newBook.ejs"></a>Add Book</button>
+            
+    </div>
+    <div class="container">
+        <% book.forEach(book=> { %>
+            <div class="book">
+                <section>
+                    <img src="https://covers.openlibrary.org/b/isbn/<%= book.isbn %>-M.jpg" />
+                    <h1>
+                        <%= book.title %>
+                    </h1>
+
+                    <small><b>Date Read:</b>
+                        <%= book.dateread %>
+                    </small>
+                    <br><br>
+                    <small><b>Recommendation:</b>
+                        <%= book.recommend %>/10
+                    </small>
+                        <br><br>
+                        <small><b>Summary:</b></small>
+                        <small><%= book.summary %></small>
+                    
+                    
+                </section>
+            </div>
+
+            <% }) %>
+
+    </div>
+
+
+
+</body>
+
+</html>
